@@ -1,16 +1,21 @@
-"use client";
-
-import React from 'react';
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import { Phone, MessageSquare, Camera, Clock, MapPin } from 'lucide-react';
 
+export const metadata: Metadata = {
+  title: "Contato",
+  description: "Canais de atendimento, horário e endereço da InfinityGO.",
+  alternates: { canonical: "/contato" },
+};
+
 const ContactCard = ({ icon, title, description, link, actionText }: { 
-  icon: React.ReactNode, 
+  icon: ReactNode,
   title: string, 
   description: string, 
   link: string, 
   actionText: string 
 }) => (
-  <div className="bg-background border border-border rounded-[2.5rem] p-8 flex flex-col items-center text-center hover:border-primary/50 transition-all hover:shadow-xl group">
+  <div className="group flex flex-col items-center rounded-3xl border border-border bg-card p-8 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-xl hover:shadow-primary/10">
     <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
       <div className="text-primary w-8 h-8 flex items-center justify-center">
         {icon}
@@ -22,9 +27,9 @@ const ContactCard = ({ icon, title, description, link, actionText }: {
     </p>
     <a 
       href={link} 
-      target="_blank" 
-      rel="noopener noreferrer"
-      className="mt-auto bg-primary text-primary-foreground px-8 py-3 rounded-full font-bold hover:opacity-90 transition-opacity w-full"
+      target={link.startsWith("http") ? "_blank" : undefined}
+      rel={link.startsWith("http") ? "noopener noreferrer" : undefined}
+      className="mt-auto w-full rounded-full bg-primary px-8 py-3 font-bold text-primary-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/20"
     >
       {actionText}
     </a>
@@ -35,7 +40,7 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen pt-32 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        <header className="mb-16 text-center">
+        <header className="animate-fade-up mb-16 text-center">
           <h1 className="text-4xl font-extrabold tracking-tight lg:text-6xl mb-6 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent pb-2">
             Fale com a gente
           </h1>
@@ -44,7 +49,7 @@ export default function ContactPage() {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+        <div className="stagger-children grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
           <ContactCard 
             icon={<MessageSquare size={32} />}
             title="WhatsApp"
@@ -68,10 +73,10 @@ export default function ContactPage() {
           />
         </div>
 
-        <div className="bg-muted/30 rounded-[3rem] p-8 md:p-12 border border-border/50 backdrop-blur-sm">
+        <section className="animate-fade-up rounded-3xl border border-border bg-muted/30 p-8 shadow-sm md:p-12" aria-labelledby="store-info-title">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div className="space-y-12">
-              <h2 className="text-3xl font-bold mb-8">Informações da Loja</h2>
+              <h2 id="store-info-title" className="text-3xl font-bold mb-8">Informações da loja</h2>
               
               {/* Horário */}
               <div className="flex items-start gap-4">
@@ -100,8 +105,9 @@ export default function ContactPage() {
             </div>
 
             {/* Minimapa */}
-            <div className="w-full h-[350px] lg:h-full min-h-[300px] rounded-[2rem] overflow-hidden border border-border shadow-inner relative group">
+            <div className="group relative min-h-[300px] h-[350px] w-full overflow-hidden rounded-2xl border border-border shadow-inner transition-shadow duration-300 hover:shadow-lg lg:h-full">
               <iframe 
+                title="Localização da loja InfinityGO em Caldas Novas"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3810.2123456789!2d-48.622716!3d-17.767252!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDQ2JzAyLjEiUyA0OMKwMzcnMTMuOSJX!5e0!3m2!1spt-BR!2sbr!4v1712940000000!5m2!1spt-BR!2sbr" 
                 width="100%" 
                 height="100%" 
@@ -111,10 +117,10 @@ export default function ContactPage() {
                 referrerPolicy="no-referrer-when-downgrade"
                 className="transition-all duration-500"
               ></iframe>
-              <div className="absolute inset-0 pointer-events-none ring-1 ring-inset ring-border/20 rounded-[2rem]"></div>
+              <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-border/20"></div>
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </main>
   );

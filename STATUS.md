@@ -1,30 +1,30 @@
-# Projeto InfinityGuias - STATUS.md
+# Status do InfinityGuias
 
 ## Última atualização
-05/05/2026 - Lint e build validados; removida dependência de Google Fonts no build.
 
-## Estado da sessão
-`encerrada limpa`
+21/07/2026
 
-## Contexto rápido do projeto
-- App Next.js 16.2.3 com React 19, TypeScript, Tailwind CSS 4, `next-themes`, `framer-motion` e ícones `lucide-react`.
-- Estrutura principal em `src/app`, com App Router: página inicial, contato e tutoriais em rotas por pasta.
-- Tutoriais ativos: `minhainfinitygo`, `ittv-plus`, `ittv-plus/criacao`, `speedtest` e `imagina-so`, com seleção de sistema operacional ou dispositivo feita no cliente quando necessário.
-- Assets consumidos pelas páginas estão em `public/tutoriais/...`; também existem cópias antigas ou paralelas em `src/app/tutoriais/...`.
-- Projeto tem scripts Docker em `scripts/iniciar.bat` e `scripts/gerenciar.sh`, além do conversor `scripts/convert_to_webp.py`.
+## Estado
 
-## Arquivos tocados
-- `src/app/layout.tsx:imports e body` - removido `next/font/google` para evitar falha de build ao buscar Google Fonts.
-- `STATUS.md:arquivo inteiro` - atualizado para refletir a validação por lint/build.
+- Next.js, React e ESLint atualizados para versões corrigidas.
+- Tema Tailwind com todos os tokens utilizados pela interface.
+- Tutoriais consolidados em componentes compartilhados.
+- Navegação e seletores acessíveis por teclado e tecnologias assistivas.
+- Metadata por rota, Open Graph, sitemap, robots, manifesto, 404 e estado de erro.
+- Assets duplicados removidos e capturas do Imagina Só convertidas para WebP.
+- Docker de produção standalone e Docker de desenvolvimento separados.
+- Testes Playwright em desktop/mobile e CI do GitHub configurados.
 
-## Próximos passos
-- Reiniciar o container uma vez pelo `scripts/gerenciar.sh` para aplicar as novas opções de hot reload, se ainda não foi reiniciado.
-- Avaliar as 33 vulnerabilidades reportadas por `npm ci` com `npm audit`; não rodar `npm audit fix --force` sem aprovação porque pode alterar versões com quebra de compatibilidade.
-- Corrigir textos visíveis com pequenos erros de pt-BR em `src/app/tutoriais/minhainfinitygo/page.tsx`, começando por termos como "lozaliza", "beneficios" e "utiliza-los".
-- Atualizar `README.md` para trocar o texto padrão do Create Next App por instruções reais do InfinityGuias.
-- Conferir se as cópias de mídia em `src/app/tutoriais/...` ainda são usadas; se não forem, propor limpeza antes de apagar qualquer arquivo.
+## Validação da sessão
 
-## Decisões pendentes
-- Gabriel precisa decidir se `public/tutoriais/...` será a fonte única de assets antes de remover cópias de imagens e vídeos em `src/app/tutoriais/...`.
-- Gabriel precisa decidir se prefere manter páginas de tutorial independentes, mais simples para iniciante, ou criar componentes compartilhados para reduzir repetição.
-- Git ainda não está disponível no PATH deste terminal; verificar instalação/configuração antes de pedir status, commits ou branches por linha de comando.
+- `npm run lint`: aprovado.
+- `npm run typecheck`: aprovado.
+- `npm test`: 25 aprovados e 1 ignorado conforme o projeto desktop/mobile.
+- `npm run build`: aprovado; 13 rotas e arquivos de metadata pré-renderizados.
+- `npm audit`: 0 vulnerabilidades na árvore completa.
+- Docker CLI instalado; o daemon ainda exige a liberação de acesso ao socket no WSL.
+- Gerenciamento Docker consolidado em `scripts/infinity-guias.sh`.
+
+## Configuração de produção
+
+Definir `NEXT_PUBLIC_SITE_URL` com o endereço público final. Na Vercel, o projeto também reconhece `VERCEL_PROJECT_PRODUCTION_URL` automaticamente.

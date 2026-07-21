@@ -1,0 +1,11 @@
+.git
+.github
+.next
+.venv
+node_modules
+coverage
+logs
+scripts/logs
+npm-debug.log*
+*.tsbuildinfo
+.env*

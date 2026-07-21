@@ -7,6 +7,9 @@
   --color-card-foreground: var(--card-foreground);
   --color-border: var(--border);
   --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
 }
 
 @layer base {
@@ -16,16 +19,22 @@
     --card: #ffffff;
     --card-foreground: #0f172a;
     --border: #e2e8f0;
-    --primary: #f97316; /* Laranja */
+    --primary: #c2410c;
+    --primary-foreground: #ffffff;
+    --muted: #f1f5f9;
+    --muted-foreground: #475569;
   }
 
   .dark {
-    --background: #000000; /* Preto Puro */
+    --background: #09090b;
     --foreground: #f8fafc;
-    --card: #0a0a0a; /* Card quase preto */
+    --card: #18181b;
     --card-foreground: #f8fafc;
-    --border: #1a1a1a;
-    --primary: #fb923c; /* Laranja claro */
+    --border: #3f3f46;
+    --primary: #fb923c;
+    --primary-foreground: #1c0a00;
+    --muted: #27272a;
+    --muted-foreground: #d4d4d8;
   }
 }
 
@@ -40,4 +49,129 @@ body {
 
 html, body {
   overscroll-behavior-y: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ribbon-drift {
+  0%,
+  100% {
+    transform: translate3d(-5%, -3%, 0) scale(1.08) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(5%, 5%, 0) scale(1.16) rotate(2deg);
+  }
+}
+
+@keyframes ribbon-flow {
+  to {
+    stroke-dashoffset: -296;
+  }
+}
+
+.home-ribbon-canvas {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  overflow: visible;
+  animation: ribbon-drift 25s ease-in-out infinite;
+  will-change: transform;
+}
+
+.home-ribbon-glow {
+  fill: none;
+  stroke: url("#home-ribbon-gradient");
+  stroke-linecap: round;
+  stroke-width: 128px;
+  opacity: 0.6;
+}
+
+.home-ribbon-lines,
+.home-ribbon-highlights {
+  fill: none;
+  stroke: url("#home-ribbon-gradient");
+  stroke-linecap: round;
+}
+
+.home-ribbon-lines {
+  stroke-width: 3px;
+  stroke-dasharray: 118 30;
+  opacity: 0.56;
+}
+
+.home-ribbon-lines path {
+  animation: ribbon-flow 18s linear infinite;
+}
+
+.home-ribbon-lines path:nth-child(even) {
+  animation-direction: reverse;
+  animation-duration: 22s;
+}
+
+.home-ribbon-highlights {
+  stroke-width: 1.5px;
+  opacity: 0.4;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-children > * {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-children > :nth-child(2) { animation-delay: 70ms; }
+.stagger-children > :nth-child(3) { animation-delay: 140ms; }
+.stagger-children > :nth-child(4) { animation-delay: 210ms; }
+.stagger-children > :nth-child(n + 5) { animation-delay: 280ms; }
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 70%, white);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .home-ribbon-canvas {
+    will-change: auto;
+  }
 }

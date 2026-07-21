@@ -1,0 +1,69 @@
+import { expect, test } from "@playwright/test";
+
+const routes = [
+  ["/", "Guias dos seus serviços em um só lugar"],
+  ["/contato", "Fale com a gente"],
+  ["/tutoriais/minhainfinitygo", "Como usar o Minha Infinity Go"],
+  ["/tutoriais/ittv-plus", "Como usar o ITTV Plus"],
+  ["/tutoriais/ittv-plus/criacao", "Como criar e ativar sua conta ITTV Plus"],
+  ["/tutoriais/speedtest", "Como fazer o teste de velocidade"],
+  ["/tutoriais/imagina-so", "Como usar o Imagina Só"],
+  ["/tutoriais/watchtv", "Como ativar sua conta Watch Brasil"],
+] as const;
+
+test.describe("rotas públicas", () => {
+  for (const [route, heading] of routes) {
+    test(`${route} responde e exibe seu título`, async ({ page }) => {
+      const response = await page.goto(route);
+      expect(response?.ok()).toBeTruthy();
+      await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+    });
+  }
+});
+
+test("home oferece os quatro guias principais", async ({ page }) => {
+  await page.goto("/");
+  const guides = page.getByRole("region", { name: "Escolha um guia" });
+  await expect(guides.getByRole("link", { name: /Minha Infinity Go/ })).toBeVisible();
+  await expect(guides.getByRole("link", { name: /ITTV Plus/ })).toBeVisible();
+  await expect(guides.getByRole("link", { name: /Teste de velocidade/ })).toBeVisible();
+  await expect(guides.getByRole("link", { name: /Imagina Só/ })).toBeVisible();
+  await expect(guides.getByRole("link", { name: /WatchTV/ })).toBeVisible();
+});
+
+test("seletores alternam o tutorial e expõem o estado", async ({ page }) => {
+  await page.goto("/tutoriais/speedtest");
+  const android = page.getByRole("button", { name: "Android", exact: true });
+  await android.click();
+  await expect(android).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Abra a loja de aplicativos do seu celular (Play Store).", { exact: true })).toBeVisible();
+});
+
+test("subguia pode ser acessado e compartilhado por URL", async ({ page }) => {
+  await page.goto("/tutoriais/minhainfinitygo?tab=faturas");
+  await expect(page.getByRole("heading", { level: 1, name: "Como pagar minhas faturas?" })).toBeVisible();
+  await page.getByRole("button", { name: "Voltar ao tutorial principal" }).click();
+  await expect(page).toHaveURL(/\/tutoriais\/minhainfinitygo$/);
+});
+
+test("menu móvel informa estado aberto e navega", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Fluxo exclusivo do viewport móvel");
+  await page.goto("/");
+  const menu = page.getByRole("button", { name: "Abrir menu" });
+  await menu.click();
+  await expect(page.getByRole("button", { name: "Fechar menu" })).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("link", { name: "Contato", exact: true }).click();
+  await expect(page).toHaveURL(/\/contato$/);
+});
+
+test("página de contato rotula o mapa", async ({ page }) => {
+  await page.goto("/contato");
+  await expect(page.getByTitle("Localização da loja InfinityGO em Caldas Novas")).toBeVisible();
+});
+
+test("rota inexistente apresenta recuperação", async ({ page }) => {
+  const response = await page.goto("/guia-inexistente");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1, name: "Página não encontrada" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Voltar aos guias" })).toBeVisible();
+});

@@ -3,10 +3,9 @@
 import * as React from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { motion, AnimatePresence } from "framer-motion";
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
 
   // Evita erro de hidratação garantindo que o componente só renderize no cliente
@@ -19,33 +18,16 @@ export function ThemeToggle() {
   return (
     <div className="fixed bottom-6 left-6 z-50">
       <button
-        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-        className="relative w-12 h-12 flex items-center justify-center rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-lg hover:border-orange-500 dark:hover:border-orange-400 hover:scale-110 active:scale-95 transition-all outline-none group"
-        aria-label="Alternar tema"
+        type="button"
+        onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+        className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-card shadow-lg transition-all duration-300 hover:-translate-y-1 hover:rotate-3 hover:border-primary hover:shadow-xl"
+        aria-label={`Ativar tema ${resolvedTheme === "dark" ? "claro" : "escuro"}`}
       >
-        <AnimatePresence mode="wait">
-          {theme === "dark" ? (
-            <motion.div
-              key="sun"
-              initial={{ scale: 0, rotate: -90 }}
-              animate={{ scale: 1, rotate: 0 }}
-              exit={{ scale: 0, rotate: 90 }}
-              transition={{ duration: 0.2 }}
-            >
-              <Sun size={24} className="text-orange-400 group-hover:text-orange-300" />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="moon"
-              initial={{ scale: 0, rotate: -90 }}
-              animate={{ scale: 1, rotate: 0 }}
-              exit={{ scale: 0, rotate: 90 }}
-              transition={{ duration: 0.2 }}
-            >
-              <Moon size={24} className="text-orange-600 group-hover:text-orange-500" />
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {resolvedTheme === "dark" ? (
+          <Sun aria-hidden="true" size={24} className="text-primary" />
+        ) : (
+          <Moon aria-hidden="true" size={24} className="text-primary" />
+        )}
       </button>
     </div>
   );

@@ -1,194 +1,226 @@
 "use client";
 
-import React from "react";
+import { useEffect, useState } from "react";
+import type { FocusEvent } from "react";
+import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Smartphone, Tv, Gauge, Home, Phone, ChevronDown, Lock, CreditCard, Star, Info, UserPlus, Sparkles } from "lucide-react";
+import {
+  ChevronDown,
+  Clapperboard,
+  CreditCard,
+  Gauge,
+  Home,
+  Info,
+  Lock,
+  Menu,
+  Phone,
+  Smartphone,
+  Sparkles,
+  Star,
+  Tv,
+  UserPlus,
+  X,
+} from "lucide-react";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = React.useState(false);
-  const [openSubmenu, setOpenSubmenu] = React.useState<string | null>(null);
+type NavItem = {
+  name: string;
+  href: string;
+  icon: LucideIcon;
+  submenu?: Array<{ name: string; href: string; icon: LucideIcon }>;
+};
+
+const navLinks: NavItem[] = [
+  { name: "Início", href: "/", icon: Home },
+  {
+    name: "Minha Infinity Go",
+    href: "/tutoriais/minhainfinitygo",
+    icon: Smartphone,
+    submenu: [
+      { name: "Como usar", href: "/tutoriais/minhainfinitygo", icon: Info },
+      { name: "Desbloqueio", href: "/tutoriais/minhainfinitygo?tab=desbloqueio", icon: Lock },
+      { name: "Pagar faturas", href: "/tutoriais/minhainfinitygo?tab=faturas", icon: CreditCard },
+      { name: "Benefícios", href: "/tutoriais/minhainfinitygo?tab=beneficios", icon: Star },
+    ],
+  },
+  {
+    name: "ITTV Plus",
+    href: "/tutoriais/ittv-plus",
+    icon: Tv,
+    submenu: [
+      { name: "Como usar", href: "/tutoriais/ittv-plus", icon: Info },
+      { name: "Criar uma conta", href: "/tutoriais/ittv-plus/criacao", icon: UserPlus },
+    ],
+  },
+  { name: "Teste de velocidade", href: "/tutoriais/speedtest", icon: Gauge },
+  { name: "Imagina Só", href: "/tutoriais/imagina-so", icon: Sparkles },
+  { name: "WatchTV", href: "/tutoriais/watchtv", icon: Clapperboard },
+  { name: "Contato", href: "/contato", icon: Phone },
+];
+
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
   const pathname = usePathname();
 
-  const navLinks = [
-    { name: "Início", href: "/", icon: <Home className="w-4 h-4" /> },
-    { 
-      name: "Minha Infinity Go", 
-      href: "/tutoriais/minhainfinitygo", 
-      icon: <Smartphone className="w-4 h-4" />,
-      submenu: [
-        { name: "Como usar", href: "/tutoriais/minhainfinitygo?tab=main", icon: <Info className="w-4 h-4" /> },
-        { name: "Desbloqueio", href: "/tutoriais/minhainfinitygo?tab=desbloqueio", icon: <Lock className="w-4 h-4" /> },
-        { name: "Pagar faturas", href: "/tutoriais/minhainfinitygo?tab=faturas", icon: <CreditCard className="w-4 h-4" /> },
-        { name: "Benefícios", href: "/tutoriais/minhainfinitygo?tab=beneficios", icon: <Star className="w-4 h-4" /> },
-      ]
-    },
-    { 
-      name: "ITTV Plus", 
-      href: "/tutoriais/ittv-plus", 
-      icon: <Tv className="w-4 h-4" />,
-      submenu: [
-        { name: "Como usar", href: "/tutoriais/ittv-plus", icon: <Info className="w-4 h-4" /> },
-        { name: "Como criar uma conta", href: "/tutoriais/ittv-plus/criacao", icon: <UserPlus className="w-4 h-4" /> },
-      ]
-    },
-    { name: "Teste de velocidade", href: "/tutoriais/speedtest", icon: <Gauge className="w-4 h-4" /> },
-    { name: "Imagina Só", href: "/tutoriais/imagina-so", icon: <Sparkles className="w-4 h-4" /> },
-    { name: "Contato", href: "/contato", icon: <Phone className="w-4 h-4" /> },
-  ];
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        setOpenSubmenu(null);
+      }
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, []);
 
-  const isActive = (path: string) => {
-    if (path === "/") return pathname === "/";
-    return pathname.startsWith(path.split('?')[0]);
+  const isActive = (href: string) => href === "/" ? pathname === "/" : pathname.startsWith(href.split("?")[0]);
+  const closeMenus = () => {
+    setIsOpen(false);
+    setOpenSubmenu(null);
   };
-
-  const handleSubmenuToggle = (name: string) => {
-    setOpenSubmenu(openSubmenu === name ? null : name);
+  const closeAfterBlur = (event: FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setOpenSubmenu(null);
   };
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16 items-center">
-          <div className="flex-shrink-0 flex items-center">
-            <Link href="/" className="text-2xl font-bold text-primary tracking-tighter">
-              INFINITY<span className="text-foreground">GO</span>
-            </Link>
-          </div>
+    <nav aria-label="Navegação principal" className="fixed top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-md">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
+          <Link href="/" className="text-2xl font-bold text-primary" aria-label="InfinityGO - início">
+            INFINITY<span className="text-foreground">GO</span>
+          </Link>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-1">
-            {navLinks.map((link) => (
-              <div key={link.name} className="relative group">
-                {link.submenu ? (
-                  <div 
-                    className="relative flex items-center"
-                    onMouseEnter={() => setOpenSubmenu(link.name)}
-                    onMouseLeave={() => setOpenSubmenu(null)}
-                  >
+          <div className="hidden items-center gap-1 lg:flex">
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+              const active = isActive(link.href);
+              const expanded = openSubmenu === link.name;
+              const menuId = `submenu-${link.name.toLowerCase().replaceAll(" ", "-")}`;
+
+              return (
+                <div
+                  key={link.name}
+                  className="relative"
+                  onMouseEnter={() => link.submenu && setOpenSubmenu(link.name)}
+                  onMouseLeave={() => link.submenu && setOpenSubmenu(null)}
+                  onFocusCapture={() => link.submenu && setOpenSubmenu(link.name)}
+                  onBlurCapture={closeAfterBlur}
+                >
+                  <div className={link.submenu
+                    ? `group flex items-center rounded-xl transition-all duration-200 hover:bg-muted hover:text-primary ${active ? "bg-primary/10 text-primary" : "text-muted-foreground"}`
+                    : "flex items-center"
+                  }>
                     <Link
                       href={link.href}
-                      className={`px-4 py-2 text-sm font-medium transition-colors hover:text-primary flex items-center gap-2 ${
-                        isActive(link.href) ? "text-primary" : "text-muted-foreground"
-                      }`}
+                      aria-current={active ? "page" : undefined}
+                      className={link.submenu
+                        ? "flex items-center gap-2 py-2 pl-3 text-sm font-medium text-inherit"
+                        : `flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 hover:bg-muted hover:text-primary ${active ? "bg-primary/10 text-primary" : "text-muted-foreground"}`
+                      }
                     >
-                      {link.icon}
+                      <Icon aria-hidden="true" className="h-4 w-4" />
                       {link.name}
-                      <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openSubmenu === link.name ? "rotate-180" : ""}`} />
                     </Link>
-                    
-                    {/* Dropdown Menu */}
-                    <div className={`absolute top-full left-0 w-56 pt-2 transition-all duration-200 ${openSubmenu === link.name ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-2"}`}>
-                      <div className="bg-background border border-border rounded-xl shadow-xl overflow-hidden py-2">
-                        {link.submenu.map((sub) => (
-                          <Link
-                            key={sub.name}
-                            href={sub.href}
-                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-muted-foreground hover:text-primary hover:bg-muted transition-colors"
-                          >
-                            {sub.icon}
-                            {sub.name}
-                          </Link>
-                        ))}
+                    {link.submenu ? (
+                      <button
+                        type="button"
+                        onClick={() => setOpenSubmenu(expanded ? null : link.name)}
+                        aria-label={`${expanded ? "Fechar" : "Abrir"} submenu ${link.name}`}
+                        aria-expanded={expanded}
+                        aria-controls={menuId}
+                        className="rounded-r-xl p-2 text-inherit"
+                      >
+                        <ChevronDown aria-hidden="true" className={`h-4 w-4 transition ${expanded ? "rotate-180" : ""}`} />
+                      </button>
+                    ) : null}
+                  </div>
+
+                  {link.submenu && expanded ? (
+                    <div id={menuId} className="animate-scale-in absolute left-0 top-full w-60 origin-top-left pt-2">
+                      <div className="overflow-hidden rounded-2xl border border-border bg-background p-2 shadow-xl shadow-black/10">
+                        {link.submenu.map((sub) => {
+                          const SubIcon = sub.icon;
+                          return (
+                            <Link key={sub.href} href={sub.href} onClick={closeMenus} className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-primary">
+                              <SubIcon aria-hidden="true" className="h-4 w-4" />
+                              {sub.name}
+                            </Link>
+                          );
+                        })}
                       </div>
                     </div>
-                  </div>
-                ) : (
-                  <Link
-                    href={link.href}
-                    className={`relative px-4 py-2 text-sm font-medium transition-colors hover:text-primary group flex items-center gap-2 ${
-                      isActive(link.href) ? "text-primary" : "text-muted-foreground"
-                    }`}
-                  >
-                    {link.icon}
-                    {link.name}
-                    
-                    <span 
-                      className={`absolute bottom-0 left-0 w-full h-0.5 bg-primary transition-transform duration-300 origin-left ${
-                        isActive(link.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                      }`}
-                    />
-                  </Link>
-                )}
-              </div>
-            ))}
+                  ) : null}
+                </div>
+              );
+            })}
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-4">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-md text-muted-foreground hover:text-primary transition-colors"
-            >
-              {isOpen ? <X /> : <Menu />}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            className="rounded-xl p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-primary lg:hidden"
+            aria-label={`${isOpen ? "Fechar" : "Abrir"} menu`}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+          >
+            {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="md:hidden bg-background border-b border-border animate-in slide-in-from-top duration-300 max-h-[calc(100vh-4rem)] overflow-y-auto">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            {navLinks.map((link) => (
-              <div key={link.name}>
-                {link.submenu ? (
-                  <>
-                    <button
-                      onClick={() => handleSubmenuToggle(link.name)}
-                      className={`w-full flex items-center justify-between px-3 py-3 rounded-md text-base font-medium transition-all ${
-                        isActive(link.href) 
-                          ? "bg-primary/10 text-primary border-l-4 border-primary pl-2" 
-                          : "text-muted-foreground hover:bg-muted hover:text-primary"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        {link.icon}
-                        {link.name}
+      {isOpen ? (
+        <div id="mobile-navigation" className="animate-fade-up max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-border bg-background lg:hidden">
+          <div className="space-y-1 px-3 py-3">
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+              const active = isActive(link.href);
+              const expanded = openSubmenu === link.name;
+              const menuId = `mobile-submenu-${link.name.toLowerCase().replaceAll(" ", "-")}`;
+
+              return (
+                <div key={link.name}>
+                  {link.submenu ? (
+                    <>
+                      <div className="flex items-center">
+                        <Link href={link.href} onClick={closeMenus} aria-current={active ? "page" : undefined} className={`flex flex-1 items-center gap-3 rounded-xl px-3 py-3 font-medium transition-colors hover:bg-muted ${active ? "bg-primary/10 text-primary" : "text-muted-foreground"}`}>
+                          <Icon aria-hidden="true" className="h-4 w-4" /> {link.name}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setOpenSubmenu(expanded ? null : link.name)}
+                          aria-label={`${expanded ? "Fechar" : "Abrir"} submenu ${link.name}`}
+                          aria-expanded={expanded}
+                          aria-controls={menuId}
+                          className="p-3 text-muted-foreground"
+                        >
+                          <ChevronDown aria-hidden="true" className={`h-4 w-4 transition ${expanded ? "rotate-180" : ""}`} />
+                        </button>
                       </div>
-                      <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openSubmenu === link.name ? "rotate-180" : ""}`} />
-                    </button>
-                    
-                    {openSubmenu === link.name && (
-                      <div className="pl-10 space-y-1 mt-1 animate-in slide-in-from-top-2 duration-200">
-                        {link.submenu.map((sub) => (
-                          <Link
-                            key={sub.name}
-                            href={sub.href}
-                            onClick={() => {
-                              setIsOpen(false);
-                              setOpenSubmenu(null);
-                            }}
-                            className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary rounded-md transition-colors"
-                          >
-                            {sub.icon}
-                            {sub.name}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </>
-                ) : (
-                  <Link
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className={`flex items-center gap-3 px-3 py-3 rounded-md text-base font-medium transition-all ${
-                      isActive(link.href) 
-                        ? "bg-primary/10 text-primary border-l-4 border-primary pl-2" 
-                        : "text-muted-foreground hover:bg-muted hover:text-primary"
-                    }`}
-                  >
-                    {link.icon}
-                    {link.name}
-                  </Link>
-                )}
-              </div>
-            ))}
+                      {expanded ? (
+                        <div id={menuId} className="ml-8 border-l border-border pl-2">
+                          {link.submenu.map((sub) => {
+                            const SubIcon = sub.icon;
+                            return (
+                              <Link key={sub.href} href={sub.href} onClick={closeMenus} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-primary">
+                                <SubIcon aria-hidden="true" className="h-4 w-4" /> {sub.name}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      ) : null}
+                    </>
+                  ) : (
+                    <Link href={link.href} onClick={closeMenus} aria-current={active ? "page" : undefined} className={`flex items-center gap-3 rounded-xl px-3 py-3 font-medium transition-colors hover:bg-muted ${active ? "bg-primary/10 text-primary" : "text-muted-foreground"}`}>
+                      <Icon aria-hidden="true" className="h-4 w-4" /> {link.name}
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
-      )}
+      ) : null}
     </nav>
   );
-};
-
-export default Navbar;
+}
