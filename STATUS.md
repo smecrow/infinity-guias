@@ -8,7 +8,7 @@
 - `e8fdc8c fix: espera hidratação antes de clicar nos testes e2e` — causa: cliques antes da hidratação do React no modo dev; validado com 135/135 sem cache.
 - `36d7ab1 feat: adiciona guia Clube InfinityGO` — 7 passos em `/tutoriais/clube-infinitygo`; a print do passo 4 teve o topo recortado (continha um CPF real).
 - Validação: lint e typecheck sem erros; Playwright 31/31.
-- Deploy: a Vercel (plano Hobby, conta do amigo) não publica sozinha commits do Maiky; o amigo fez o redeploy pela web. Produção em `ad792f8` (03/12/2026 18h40), conferida em `infinityhelper.vercel.app`: Clube com 7 imagens, `/tutoriais/imagina-so` 404.
+- Deploy: os pushes de `422f3b3` a `ad792f8` não geraram deploy na Vercel (conta do amigo); ele fez o redeploy pela web (produção em `ad792f8`, 18h40, conferida em `infinityhelper.vercel.app`: Clube com 7 imagens, `/tutoriais/imagina-so` 404). Teste em seguida: o push de `80f515f` gerou deploy automático, concluído com sucesso (19h01). Causa (informada pelo amigo e coerente com o GitHub): a Vercel tinha perdido a conexão com o repositório; os 4 commits anteriores não têm nenhum status "Vercel". Não era a regra de autoria do plano Hobby.
 
 ## Estado da sessão
 
@@ -25,8 +25,7 @@ em andamento — Maiky avisou que fará mais alterações hoje; nada pela metade
 
 ## Próximos passos
 
-- A cada push do Maiky, pedir ao amigo o redeploy na Vercel (ou combinar um Deploy Hook) e conferir o site publicado.
-
+- Depois de cada push, conferir o status "Vercel" do commit no GitHub; se o commit ficar sem nenhum status "Vercel", pedir ao amigo que confira a conexão com o GitHub em Settings → Git na Vercel.
 - Rodar `npm audit` e avaliar as vulnerabilidades apontadas pelo `npm ci` em 03/12/2026 (não analisadas ainda; antes eram 0).
 - Conferir o mapa de `/contato`: o embed do Google Maps (`src/app/contato/page.tsx`) tem parâmetro com cara de exemplo (`3810.2123456789`); validar se o pino cai no endereço da loja.
 - Definir `NEXT_PUBLIC_SITE_URL` com o endereço público final (na Vercel, `VERCEL_PROJECT_PRODUCTION_URL` serve de fallback).
