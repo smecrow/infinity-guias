@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const routes = [
   ["/", "Guias dos seus serviços em um só lugar"],
@@ -36,8 +36,16 @@ test("guia Imagina Só foi descontinuado", async ({ page }) => {
   expect(response?.status()).toBe(404);
 });
 
+// O HTML do servidor já mostra os botões antes de o React ligar os cliques; um clique
+// nessa janela se perde. O botão de tema só é renderizado após a montagem no cliente,
+// então sua presença indica que a página foi hidratada.
+async function waitForHydration(page: Page) {
+  await expect(page.getByRole("button", { name: /^Ativar tema/ })).toBeVisible();
+}
+
 test("seletores alternam o tutorial e expõem o estado", async ({ page }) => {
   await page.goto("/tutoriais/speedtest");
+  await waitForHydration(page);
   const android = page.getByRole("button", { name: "Android", exact: true });
   await android.click();
   await expect(android).toHaveAttribute("aria-pressed", "true");
@@ -47,6 +55,7 @@ test("seletores alternam o tutorial e expõem o estado", async ({ page }) => {
 test("subguia pode ser acessado e compartilhado por URL", async ({ page }) => {
   await page.goto("/tutoriais/minhainfinitygo?tab=faturas");
   await expect(page.getByRole("heading", { level: 1, name: "Como pagar minhas faturas?" })).toBeVisible();
+  await waitForHydration(page);
   await page.getByRole("button", { name: "Voltar ao tutorial principal" }).click();
   await expect(page).toHaveURL(/\/tutoriais\/minhainfinitygo$/);
 });
@@ -54,6 +63,7 @@ test("subguia pode ser acessado e compartilhado por URL", async ({ page }) => {
 test("menu móvel informa estado aberto e navega", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Fluxo exclusivo do viewport móvel");
   await page.goto("/");
+  await waitForHydration(page);
   const menu = page.getByRole("button", { name: "Abrir menu" });
   await menu.click();
   await expect(page.getByRole("button", { name: "Fechar menu" })).toHaveAttribute("aria-expanded", "true");
