@@ -10,6 +10,7 @@ import {
   Clapperboard,
   CreditCard,
   Gauge,
+  Gift,
   Home,
   Info,
   Lock,
@@ -53,6 +54,7 @@ const navLinks: NavItem[] = [
   },
   { name: "Teste de velocidade", href: "/tutoriais/speedtest", icon: Gauge },
   { name: "WatchTV", href: "/tutoriais/watchtv", icon: Clapperboard },
+  { name: "Clube InfinityGO", href: "/tutoriais/clube-infinitygo", icon: Gift },
   { name: "Contato", href: "/contato", icon: Phone },
 ];
 

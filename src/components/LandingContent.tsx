@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { ArrowRight, Clapperboard, Gauge, Smartphone, Tv } from "lucide-react";
+import { ArrowRight, Clapperboard, Gauge, Gift, Smartphone, Tv } from "lucide-react";
 import Link from "next/link";
 
 const guides: Array<{
@@ -31,6 +31,12 @@ const guides: Array<{
     description: "Ative seu cadastro e crie sua conta para assistir pelo Watch Brasil.",
     href: "/tutoriais/watchtv",
     icon: Clapperboard,
+  },
+  {
+    title: "Clube InfinityGO",
+    description: "Ative o clube de vantagens e aproveite descontos, livros e revistas do seu plano.",
+    href: "/tutoriais/clube-infinitygo",
+    icon: Gift,
   },
 ];
 

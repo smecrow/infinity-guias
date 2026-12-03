@@ -8,6 +8,7 @@ const routes = [
   ["/tutoriais/ittv-plus/criacao", "Como criar e ativar sua conta ITTV Plus"],
   ["/tutoriais/speedtest", "Como fazer o teste de velocidade"],
   ["/tutoriais/watchtv", "Como ativar sua conta Watch Brasil"],
+  ["/tutoriais/clube-infinitygo", "Como usar o Clube InfinityGO"],
 ] as const;
 
 test.describe("rotas públicas", () => {
@@ -27,6 +28,14 @@ test("home oferece os guias principais", async ({ page }) => {
   await expect(guides.getByRole("link", { name: /ITTV Plus/ })).toBeVisible();
   await expect(guides.getByRole("link", { name: /Teste de velocidade/ })).toBeVisible();
   await expect(guides.getByRole("link", { name: /WatchTV/ })).toBeVisible();
+  await expect(guides.getByRole("link", { name: /Clube InfinityGO/ })).toBeVisible();
+});
+
+test("guia do Clube InfinityGO mostra os 7 passos com imagens", async ({ page }) => {
+  await page.goto("/tutoriais/clube-infinitygo");
+  await expect(page.getByRole("article")).toHaveCount(7);
+  await expect(page.getByRole("img", { name: /Captura de tela do passo/ })).toHaveCount(7);
+  await expect(page.getByRole("link", { name: "como instalar o Minha Infinity Go" })).toHaveAttribute("href", "/tutoriais/minhainfinitygo");
 });
 
 test("guia Imagina Só foi descontinuado", async ({ page }) => {
