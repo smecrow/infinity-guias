@@ -8,6 +8,7 @@
 - `e8fdc8c fix: espera hidratação antes de clicar nos testes e2e` — causa: cliques antes da hidratação do React no modo dev; validado com 135/135 sem cache.
 - `36d7ab1 feat: adiciona guia Clube InfinityGO` — 7 passos em `/tutoriais/clube-infinitygo`; a print do passo 4 teve o topo recortado (continha um CPF real).
 - Validação: lint e typecheck sem erros; Playwright 31/31.
+- Deploy: a Vercel (plano Hobby, conta do amigo) não publica sozinha commits do Maiky; o amigo fez o redeploy pela web. Produção em `ad792f8` (03/12/2026 18h40), conferida em `infinityhelper.vercel.app`: Clube com 7 imagens, `/tutoriais/imagina-so` 404.
 
 ## Estado da sessão
 
@@ -23,6 +24,8 @@ em andamento — Maiky avisou que fará mais alterações hoje; nada pela metade
 - `tests/e2e/navigation.spec.ts`: rotas, teste do Clube, teste do Imagina Só descontinuado, `waitForHydration`
 
 ## Próximos passos
+
+- A cada push do Maiky, pedir ao amigo o redeploy na Vercel (ou combinar um Deploy Hook) e conferir o site publicado.
 
 - Rodar `npm audit` e avaliar as vulnerabilidades apontadas pelo `npm ci` em 03/12/2026 (não analisadas ainda; antes eram 0).
 - Conferir o mapa de `/contato`: o embed do Google Maps (`src/app/contato/page.tsx`) tem parâmetro com cara de exemplo (`3810.2123456789`); validar se o pino cai no endereço da loja.
