@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { ArrowRight, Clapperboard, Gauge, Smartphone, Sparkles, Tv } from "lucide-react";
+import { ArrowRight, Clapperboard, Gauge, Smartphone, Tv } from "lucide-react";
 import Link from "next/link";
 
 const guides: Array<{
@@ -25,12 +25,6 @@ const guides: Array<{
     description: "Faça uma medição correta da conexão no computador ou celular.",
     href: "/tutoriais/speedtest",
     icon: Gauge,
-  },
-  {
-    title: "Imagina Só",
-    description: "Instale o aplicativo e acesse as histórias incluídas no seu plano.",
-    href: "/tutoriais/imagina-so",
-    icon: Sparkles,
   },
   {
     title: "WatchTV",

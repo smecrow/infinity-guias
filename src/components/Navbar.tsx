@@ -16,7 +16,6 @@ import {
   Menu,
   Phone,
   Smartphone,
-  Sparkles,
   Star,
   Tv,
   UserPlus,
@@ -53,7 +52,6 @@ const navLinks: NavItem[] = [
     ],
   },
   { name: "Teste de velocidade", href: "/tutoriais/speedtest", icon: Gauge },
-  { name: "Imagina Só", href: "/tutoriais/imagina-so", icon: Sparkles },
   { name: "WatchTV", href: "/tutoriais/watchtv", icon: Clapperboard },
   { name: "Contato", href: "/contato", icon: Phone },
 ];

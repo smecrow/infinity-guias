@@ -7,7 +7,6 @@ const routes = [
   ["/tutoriais/ittv-plus", "Como usar o ITTV Plus"],
   ["/tutoriais/ittv-plus/criacao", "Como criar e ativar sua conta ITTV Plus"],
   ["/tutoriais/speedtest", "Como fazer o teste de velocidade"],
-  ["/tutoriais/imagina-so", "Como usar o Imagina Só"],
   ["/tutoriais/watchtv", "Como ativar sua conta Watch Brasil"],
 ] as const;
 
@@ -21,14 +20,20 @@ test.describe("rotas públicas", () => {
   }
 });
 
-test("home oferece os quatro guias principais", async ({ page }) => {
+test("home oferece os guias principais", async ({ page }) => {
   await page.goto("/");
   const guides = page.getByRole("region", { name: "Escolha um guia" });
   await expect(guides.getByRole("link", { name: /Minha Infinity Go/ })).toBeVisible();
   await expect(guides.getByRole("link", { name: /ITTV Plus/ })).toBeVisible();
   await expect(guides.getByRole("link", { name: /Teste de velocidade/ })).toBeVisible();
-  await expect(guides.getByRole("link", { name: /Imagina Só/ })).toBeVisible();
   await expect(guides.getByRole("link", { name: /WatchTV/ })).toBeVisible();
+});
+
+test("guia Imagina Só foi descontinuado", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /Imagina Só/ })).toHaveCount(0);
+  const response = await page.goto("/tutoriais/imagina-so");
+  expect(response?.status()).toBe(404);
 });
 
 test("seletores alternam o tutorial e expõem o estado", async ({ page }) => {
