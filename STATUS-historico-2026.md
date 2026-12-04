@@ -23,3 +23,9 @@
 
 ### Configuração de produção
 Definir `NEXT_PUBLIC_SITE_URL` com o endereço público final. Na Vercel, o projeto também reconhece `VERCEL_PROJECT_PRODUCTION_URL` automaticamente.
+
+## Bloco MediQuo de 03/12/2026 (substituído em 04/12/2026)
+
+- Pull da `main` (até `d75a25d`); conflitos com o MediQuo local resolvidos, mantendo o Clube e o MediQuo no menu e na home.
+- Branch `feat/mediquo` (push feito, sem publicar): `a28782e` (página + menu + home), `ffba3d0` (print), `58c55aa` (prints convertidas para WebP; eram PNG com nome `.webp.png`).
+- `package-lock.json` local descartado: só tinha metadados do npm 11.6.2, sem mudar versões.

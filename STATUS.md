@@ -2,13 +2,14 @@
 
 ## Última atualização
 
-### MediQuo — 03/12/2026 · Claude · encerrada limpa
+### MediQuo — 04/12/2026 · Claude · encerrada limpa
 
-**03/12/2026 · Claude — sincroniza com o remoto e leva o guia MediQuo (em andamento) para o branch `feat/mediquo`**
+**04/12/2026 · Claude — completa o guia MediQuo na branch `feat/mediquo` (pronto para merge, ainda não publicado)**
 
-- Pull da `main` (até `d75a25d`); conflitos com o MediQuo local resolvidos, mantendo o Clube e o MediQuo no menu e na home.
-- Branch `feat/mediquo` (push feito, sem publicar): `a28782e` (página + menu + home), `ffba3d0` (print), `58c55aa` (prints convertidas para WebP; eram PNG com nome `.webp.png`).
-- `package-lock.json` local descartado: só tinha metadados do npm 11.6.2, sem mudar versões.
+- `4e610e8 feat: completa guia MediQuo com instalação, rota e testes`: aba "Primeiro acesso" com 5 passos (instalação pelo Minha Infinity Go; passos 1 e 5 só texto); aba "Já possui cadastro" com passos 1 e 4 sem imagem; prints `primeiro-acesso/1` e `2` convertidas de PNG para WebP; rota em `publicRoutes` (sitemap).
+- Validação: lint e typecheck sem erros; Playwright 37 aprovados, 1 ignorado (rodado contra o `npm run dev` da porta 3000, pois o Next 16 não abre um 2º servidor dev na mesma pasta).
+- Imagem errada no navegador depois da troca das prints: era o cache de imagens do Next (`.next/dev/cache/images`), não o navegador; resolvido apagando a pasta.
+- No computador do trabalho: `stash@{0}` guarda a linha antiga do STATUS da `main` (descartável).
 
 ### Clube e Imagina Só — 03/12/2026 · Claude · em andamento
 
@@ -22,14 +23,16 @@
 
 ## Estado da sessão
 
-em andamento — Maiky avisou que fará mais alterações hoje; nada pela metade.
+encerrada limpa — guia MediQuo commitado e enviado na `feat/mediquo`; falta só o merge na `main` (publica).
 
 ## Arquivos tocados
 
 ### MediQuo (branch `feat/mediquo`)
 
-- `src/app/tutoriais/mediquo/page.tsx` (novo) e `public/tutoriais/mediquo/{primeiro-acesso/1,ja-possui-cadastro/2}.webp`
-- `src/components/LandingContent.tsx` e `src/components/Navbar.tsx`: entrada do MediQuo
+- `src/app/tutoriais/mediquo/page.tsx`: `stepsPrimeiroAcesso` (5 passos) e `stepsJaPossuiCadastro` (passos 1 e 4 sem imagem)
+- `public/tutoriais/mediquo/primeiro-acesso/1-3.webp` e `ja-possui-cadastro/2-3.webp`
+- `src/lib/site.ts`: `publicRoutes`
+- `tests/e2e/navigation.spec.ts`: rota, link na home, teste do sitemap, teste das abas do MediQuo
 
 ### Clube e Imagina Só
 
@@ -47,10 +50,11 @@ em andamento — Maiky avisou que fará mais alterações hoje; nada pela metade
 - Conferir o mapa de `/contato`: o embed do Google Maps (`src/app/contato/page.tsx`) tem parâmetro com cara de exemplo (`3810.2123456789`); validar se o pino cai no endereço da loja.
 - Definir `NEXT_PUBLIC_SITE_URL` com o endereço público final (na Vercel, `VERCEL_PROJECT_PRODUCTION_URL` serve de fallback).
 - Docker no WSL: liberar acesso ao socket do daemon (pendência de 21/07/2026).
-- Guia MediQuo (branch `feat/mediquo`, sem publicar): faltam as prints `primeiro-acesso/2.webp` e `3.webp` e `ja-possui-cadastro/1.webp`, `3.webp` e `4.webp` em `public/tutoriais/mediquo/`. Salvar em WebP de verdade (PNG renomeado não serve; dá para converter com `sharp`, já instalado). Ainda falta incluir a rota em `src/lib/site.ts` (`publicRoutes`) e em `tests/e2e/navigation.spec.ts` (`routes`). Depois, conferir no `npm run dev`, rodar lint, typecheck e testes, e fazer merge na `main` para publicar.
+- Guia MediQuo: quando Maiky aprovar, fazer o merge da `feat/mediquo` na `main` (publica na Vercel) e conferir o status "Vercel" do commit e a página em produção.
 - Atualizar `actions/checkout` e `actions/setup-node` em `.github/workflows/ci.yml`: o CI de 03/12/2026 (push `807068b..71d0f0d`, aprovado) avisou que a v4 usa Node.js 20, já descontinuado.
 
 ## Decisões pendentes
 
 - Revisão de Maiky nos textos do Clube: passo 4 ("titular" = quem está no nome do contrato) e passo 5 (a print só mostra o campo "Nome").
 - Se o subguia "Benefícios" do Minha Infinity Go deve apontar para o novo guia do Clube.
+- Se a print `mediquo/primeiro-acesso/1.webp` (passo 2) deve ser trocada: ainda mostra o ícone do Imagina Só, descontinuado.
