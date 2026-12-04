@@ -10,6 +10,8 @@ type TutorialTab = "primeiro-acesso" | "ja-possui-cadastro";
 
 const validTabs: TutorialTab[] = ["primeiro-acesso", "ja-possui-cadastro"];
 
+const linkClassName = "font-bold text-primary hover:underline";
+
 function MediQuoContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -22,16 +24,52 @@ function MediQuoContent() {
   };
 
   const stepsPrimeiroAcesso = [
-    { text: 'Na tela Ativar Plano Premium, toque em "TENHO UM CÓDIGO DE ATIVAÇÃO".', image: "/tutoriais/mediquo/primeiro-acesso/1.webp" },
-    { text: "Digite o seu CPF no campo solicitado.", image: "/tutoriais/mediquo/primeiro-acesso/2.webp" },
-    { text: "Confira os dados e toque em Confirmar para concluir a ativação.", image: "/tutoriais/mediquo/primeiro-acesso/3.webp" },
+    {
+      text: (
+        <>
+          Para usar o MediQuo, você precisa do aplicativo <strong>Minha Infinity Go</strong> no celular. Se ainda não
+          tem, veja{" "}
+          <Link href="/tutoriais/minhainfinitygo" className={linkClassName}>
+            como instalar o Minha Infinity Go
+          </Link>
+          .
+        </>
+      ),
+    },
+    {
+      text: (
+        <>
+          Abra o Minha Infinity Go e toque em <strong>Pra você</strong>, na parte de baixo da tela. Em seguida, na seção
+          &quot;Saúde e Bem-Estar&quot;, toque no ícone <strong>MediQuo</strong>.
+        </>
+      ),
+      image: "/tutoriais/mediquo/primeiro-acesso/1.webp",
+    },
+    {
+      text: (
+        <>
+          Ao tocar no ícone do MediQuo, o app confirma que o plano possui acesso ao serviço. Toque em{" "}
+          <strong>Baixar o app</strong> e instale o aplicativo do MediQuo no seu celular.
+        </>
+      ),
+      image: "/tutoriais/mediquo/primeiro-acesso/2.webp",
+    },
+    { text: 'Na tela Ativar Plano Premium, toque em "TENHO UM CÓDIGO DE ATIVAÇÃO".', image: "/tutoriais/mediquo/primeiro-acesso/3.webp" },
+    {
+      text: (
+        <>
+          No campo do código, informe o CPF do titular e toque em <strong>Validar</strong>. Confira os dados e toque em{" "}
+          <strong>Confirmar</strong> para concluir a ativação.
+        </>
+      ),
+    },
   ];
 
   const stepsJaPossuiCadastro = [
-    { text: "Abra o aplicativo e toque no ícone de Perfil, no canto inferior direito.", image: "/tutoriais/mediquo/ja-possui-cadastro/1.webp" },
+    { text: "Abra o aplicativo e toque no ícone de Perfil, no canto inferior direito." },
     { text: 'No menu, selecione "Ativar Plano Premium".', image: "/tutoriais/mediquo/ja-possui-cadastro/2.webp" },
     { text: 'Na tela seguinte, toque em "TENHO UM CÓDIGO DE ATIVAÇÃO".', image: "/tutoriais/mediquo/ja-possui-cadastro/3.webp" },
-    { text: "Digite o seu CPF, confira os dados e confirme a ativação.", image: "/tutoriais/mediquo/ja-possui-cadastro/4.webp" },
+    { text: "Digite o seu CPF, confira os dados e confirme a ativação." },
   ];
 
   const currentSteps = activeTab === "primeiro-acesso" ? stepsPrimeiroAcesso : stepsJaPossuiCadastro;

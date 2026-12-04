@@ -14,4 +14,5 @@ export const publicRoutes = [
   "/tutoriais/speedtest",
   "/tutoriais/watchtv",
   "/tutoriais/clube-infinitygo",
+  "/tutoriais/mediquo",
 ] as const;
