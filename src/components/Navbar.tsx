@@ -21,6 +21,7 @@ import {
   Tv,
   UserPlus,
   X,
+  HeartPulse,
 } from "lucide-react";
 
 type NavItem = {
@@ -55,6 +56,7 @@ const navLinks: NavItem[] = [
   { name: "Teste de velocidade", href: "/tutoriais/speedtest", icon: Gauge },
   { name: "WatchTV", href: "/tutoriais/watchtv", icon: Clapperboard },
   { name: "Clube InfinityGO", href: "/tutoriais/clube-infinitygo", icon: Gift },
+  { name: "MediQuo", href: "/tutoriais/mediquo", icon: HeartPulse },
   { name: "Contato", href: "/contato", icon: Phone },
 ];
 

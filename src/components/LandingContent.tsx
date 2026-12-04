@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { ArrowRight, Clapperboard, Gauge, Gift, Smartphone, Tv } from "lucide-react";
+import { ArrowRight, Clapperboard, Gauge, Gift, HeartPulse, Smartphone, Tv } from "lucide-react";
 import Link from "next/link";
 
 const guides: Array<{
@@ -37,6 +37,12 @@ const guides: Array<{
     description: "Ative o clube de vantagens e aproveite descontos, livros e revistas do seu plano.",
     href: "/tutoriais/clube-infinitygo",
     icon: Gift,
+  },
+  {
+    title: "MediQuo",
+    description: "Ative seu benefício de telessaúde pelo CPF e acesse consultas online.",
+    href: "/tutoriais/mediquo",
+    icon: HeartPulse,
   },
 ];
 
