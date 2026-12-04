@@ -30,7 +30,7 @@ em andamento — Maiky avisou que fará mais alterações hoje; nada pela metade
 - Conferir o mapa de `/contato`: o embed do Google Maps (`src/app/contato/page.tsx`) tem parâmetro com cara de exemplo (`3810.2123456789`); validar se o pino cai no endereço da loja.
 - Definir `NEXT_PUBLIC_SITE_URL` com o endereço público final (na Vercel, `VERCEL_PROJECT_PRODUCTION_URL` serve de fallback).
 - Docker no WSL: liberar acesso ao socket do daemon (pendência de 21/07/2026).
-- Guia MediQuo (branch `feat/mediquo`, sem publicar): adicionar as imagens em `.webp` (`1.webp`, `2.webp`…) em `public/tutoriais/mediquo/primeiro-acesso` e `public/tutoriais/mediquo/ja-possui-cadastro` antes do merge na `main`.- Atualizar `actions/checkout` e `actions/setup-node` em `.github/workflows/ci.yml`: o CI de 03/12/2026 (push `807068b..71d0f0d`, aprovado) avisou que a v4 usa Node.js 20, já descontinuado.
+- Guia MediQuo (branch `feat/mediquo`, sem publicar): faltam as prints `primeiro-acesso/2.webp` e `3.webp` e `ja-possui-cadastro/1.webp`, `3.webp` e `4.webp` em `public/tutoriais/mediquo/`. Salvar em WebP de verdade (PNG renomeado não serve; dá para converter com `sharp`, já instalado). Depois, conferir no `npm run dev` e fazer merge na `main` para publicar.- Atualizar `actions/checkout` e `actions/setup-node` em `.github/workflows/ci.yml`: o CI de 03/12/2026 (push `807068b..71d0f0d`, aprovado) avisou que a v4 usa Node.js 20, já descontinuado.
 
 ## Decisões pendentes
 
