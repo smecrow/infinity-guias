@@ -2,6 +2,16 @@
 
 ## Última atualização
 
+### MediQuo — 03/12/2026 · Claude · encerrada limpa
+
+**03/12/2026 · Claude — sincroniza com o remoto e leva o guia MediQuo (em andamento) para o branch `feat/mediquo`**
+
+- Pull da `main` (até `d75a25d`); conflitos com o MediQuo local resolvidos, mantendo o Clube e o MediQuo no menu e na home.
+- Branch `feat/mediquo` (push feito, sem publicar): `a28782e` (página + menu + home), `ffba3d0` (print), `58c55aa` (prints convertidas para WebP; eram PNG com nome `.webp.png`).
+- `package-lock.json` local descartado: só tinha metadados do npm 11.6.2, sem mudar versões.
+
+### Clube e Imagina Só — 03/12/2026 · Claude · em andamento
+
 **03/12/2026 · Claude — remove Imagina Só, adiciona guia Clube InfinityGO e corrige testes e2e instáveis**
 
 - `422f3b3 feat: remove guia Imagina Só` — serviço descontinuado; rota antiga responde 404 (coberto por teste).
@@ -15,6 +25,13 @@
 em andamento — Maiky avisou que fará mais alterações hoje; nada pela metade.
 
 ## Arquivos tocados
+
+### MediQuo (branch `feat/mediquo`)
+
+- `src/app/tutoriais/mediquo/page.tsx` (novo) e `public/tutoriais/mediquo/{primeiro-acesso/1,ja-possui-cadastro/2}.webp`
+- `src/components/LandingContent.tsx` e `src/components/Navbar.tsx`: entrada do MediQuo
+
+### Clube e Imagina Só
 
 - `src/app/tutoriais/clube-infinitygo/page.tsx` (novo) e `public/tutoriais/clube-infinitygo/1-7.webp`
 - `src/app/tutoriais/imagina-so/` e `public/tutoriais/imagina-so/` (removidos)
@@ -30,7 +47,8 @@ em andamento — Maiky avisou que fará mais alterações hoje; nada pela metade
 - Conferir o mapa de `/contato`: o embed do Google Maps (`src/app/contato/page.tsx`) tem parâmetro com cara de exemplo (`3810.2123456789`); validar se o pino cai no endereço da loja.
 - Definir `NEXT_PUBLIC_SITE_URL` com o endereço público final (na Vercel, `VERCEL_PROJECT_PRODUCTION_URL` serve de fallback).
 - Docker no WSL: liberar acesso ao socket do daemon (pendência de 21/07/2026).
-- Guia MediQuo (branch `feat/mediquo`, sem publicar): faltam as prints `primeiro-acesso/2.webp` e `3.webp` e `ja-possui-cadastro/1.webp`, `3.webp` e `4.webp` em `public/tutoriais/mediquo/`. Salvar em WebP de verdade (PNG renomeado não serve; dá para converter com `sharp`, já instalado). Depois, conferir no `npm run dev` e fazer merge na `main` para publicar.- Atualizar `actions/checkout` e `actions/setup-node` em `.github/workflows/ci.yml`: o CI de 03/12/2026 (push `807068b..71d0f0d`, aprovado) avisou que a v4 usa Node.js 20, já descontinuado.
+- Guia MediQuo (branch `feat/mediquo`, sem publicar): faltam as prints `primeiro-acesso/2.webp` e `3.webp` e `ja-possui-cadastro/1.webp`, `3.webp` e `4.webp` em `public/tutoriais/mediquo/`. Salvar em WebP de verdade (PNG renomeado não serve; dá para converter com `sharp`, já instalado). Ainda falta incluir a rota em `src/lib/site.ts` (`publicRoutes`) e em `tests/e2e/navigation.spec.ts` (`routes`). Depois, conferir no `npm run dev`, rodar lint, typecheck e testes, e fazer merge na `main` para publicar.
+- Atualizar `actions/checkout` e `actions/setup-node` em `.github/workflows/ci.yml`: o CI de 03/12/2026 (push `807068b..71d0f0d`, aprovado) avisou que a v4 usa Node.js 20, já descontinuado.
 
 ## Decisões pendentes
 
