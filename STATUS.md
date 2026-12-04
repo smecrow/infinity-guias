@@ -4,12 +4,12 @@
 
 ### MediQuo — 04/12/2026 · Claude · encerrada limpa
 
-**04/12/2026 · Claude — completa o guia MediQuo na branch `feat/mediquo` (pronto para merge, ainda não publicado)**
+**04/12/2026 · Claude — completa e publica o guia MediQuo em produção**
 
 - `4e610e8 feat: completa guia MediQuo com instalação, rota e testes`: aba "Primeiro acesso" com 5 passos (instalação pelo Minha Infinity Go; passos 1 e 5 só texto); aba "Já possui cadastro" com passos 1 e 4 sem imagem; prints `primeiro-acesso/1` e `2` convertidas de PNG para WebP; rota em `publicRoutes` (sitemap).
 - Validação: lint e typecheck sem erros; Playwright 37 aprovados, 1 ignorado (rodado contra o `npm run dev` da porta 3000, pois o Next 16 não abre um 2º servidor dev na mesma pasta).
 - Imagem errada no navegador depois da troca das prints: era o cache de imagens do Next (`.next/dev/cache/images`), não o navegador; resolvido apagando a pasta.
-- No computador do trabalho: `stash@{0}` guarda a linha antiga do STATUS da `main` (descartável).
+- Publicação: merge da `feat/mediquo` na `main` (fast-forward, `1e6dbcc`); status "Vercel" com sucesso; conferido em `infinityhelper.vercel.app/tutoriais/mediquo` (5 passos, 3 imagens carregando) e no sitemap. Branch `feat/mediquo` e o stash da linha antiga do STATUS apagados.
 
 ### Clube e Imagina Só — 03/12/2026 · Claude · em andamento
 
@@ -23,11 +23,11 @@
 
 ## Estado da sessão
 
-encerrada limpa — guia MediQuo commitado e enviado na `feat/mediquo`; falta só o merge na `main` (publica).
+encerrada limpa — guia MediQuo publicado em produção; só a troca da print do passo 2 fica pendente (aguarda print nova do Maiky).
 
 ## Arquivos tocados
 
-### MediQuo (branch `feat/mediquo`)
+### MediQuo
 
 - `src/app/tutoriais/mediquo/page.tsx`: `stepsPrimeiroAcesso` (5 passos) e `stepsJaPossuiCadastro` (passos 1 e 4 sem imagem)
 - `public/tutoriais/mediquo/primeiro-acesso/1-3.webp` e `ja-possui-cadastro/2-3.webp`
@@ -50,11 +50,10 @@ encerrada limpa — guia MediQuo commitado e enviado na `feat/mediquo`; falta s�
 - Conferir o mapa de `/contato`: o embed do Google Maps (`src/app/contato/page.tsx`) tem parâmetro com cara de exemplo (`3810.2123456789`); validar se o pino cai no endereço da loja.
 - Definir `NEXT_PUBLIC_SITE_URL` com o endereço público final (na Vercel, `VERCEL_PROJECT_PRODUCTION_URL` serve de fallback).
 - Docker no WSL: liberar acesso ao socket do daemon (pendência de 21/07/2026).
-- Guia MediQuo: quando Maiky aprovar, fazer o merge da `feat/mediquo` na `main` (publica na Vercel) e conferir o status "Vercel" do commit e a página em produção.
+- Guia MediQuo: quando Maiky trouxer a print nova do passo 2 (tela "Meus produtos" sem o Imagina Só), substituir `public/tutoriais/mediquo/primeiro-acesso/1.webp`, em WebP de verdade (converter com `sharp`); no `npm run dev`, apagar `.next/dev/cache/images` se a imagem antiga continuar aparecendo.
 - Atualizar `actions/checkout` e `actions/setup-node` em `.github/workflows/ci.yml`: o CI de 03/12/2026 (push `807068b..71d0f0d`, aprovado) avisou que a v4 usa Node.js 20, já descontinuado.
 
 ## Decisões pendentes
 
 - Revisão de Maiky nos textos do Clube: passo 4 ("titular" = quem está no nome do contrato) e passo 5 (a print só mostra o campo "Nome").
 - Se o subguia "Benefícios" do Minha Infinity Go deve apontar para o novo guia do Clube.
-- Se a print `mediquo/primeiro-acesso/1.webp` (passo 2) deve ser trocada: ainda mostra o ícone do Imagina Só, descontinuado.
